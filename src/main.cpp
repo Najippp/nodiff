@@ -1,5 +1,5 @@
 #include <iostream>
-#include "heun.hpp"
+#include "ode.hpp"
 
 double f(double t, double y) {
     return (2.0 * y) / t + t * t;
