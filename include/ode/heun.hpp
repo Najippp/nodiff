@@ -1,5 +1,6 @@
 #pragma once
 
+// A stepper class that calculate heun method per step 
 template <typename F>
 class HeunStepper {
 private:
@@ -8,10 +9,15 @@ private:
     double t;
     double p;
 public:
-    HeunStepper(F dydx, double y0, double t0) {
+    // Constructor: dydx is the problem function, t0 and y0 is initial condition
+    HeunStepper(F dydx, double t0, double y0) {
         f = dydx;
         y = y0;
         t = t0;
+    }
+
+    double getTime() {
+        return t;
     }
 
     double getResult() {
@@ -26,13 +32,3 @@ public:
     }
 
 };
-
-template <typename F>
-double heun(F f, double t0, double y0, double tLast, int iteration) {
-    double h = (tLast - t0) / iteration;
-
-    HeunStepper stepper(f, y0, t0);
-    for (int i = 0; i < iteration; i++) stepper.step(h);
-
-    return stepper.getResult();
-}

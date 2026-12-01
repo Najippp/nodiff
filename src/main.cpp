@@ -6,9 +6,12 @@ double f(double t, double y) {
 }
 
 int main() {
-    std::cout << "Nilai hampiran: " << 
-        heun(f, 1, 2, 1, 100) << std::endl;
+    auto actual = [](double t) { return (t * t * t) + (t * t); };
+    HeunStepper stepper(f, 1, 2);
 
-    std::cout << "Nilai eksak: " << 2 << std::endl; 
+    std::cout << "Nilai hampiran: " << 
+        integrator(stepper, 10, 100) << std::endl;
+
+    std::cout << "Nilai eksak: " << actual(10) << std::endl; 
     return 0;
 }
