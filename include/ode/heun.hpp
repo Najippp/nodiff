@@ -7,7 +7,6 @@ private:
     F f;
     double y;
     double t;
-    double p;
 public:
     // Constructor: dydx is the problem function, t0 and y0 is initial condition
     HeunStepper(F dydx, double t0, double y0) {
@@ -25,7 +24,7 @@ public:
     }
 
     void step(double h) {
-        p = y + h * f(t, y);
+        double p = y + h * f(t, y);
 
         y = y + (h/2) * (f(t, y) + f(t + h, p));
         t += h;

@@ -7,7 +7,7 @@ double f(double t, double y) {
 
 int main() {
     auto actual = [](double t) { return (t * t * t) + (t * t); };
-    HeunStepper stepper(f, 1, 2);
+    RK4Stepper stepper(f, 1, 2);
 
     std::cout << "Nilai hampiran: " << 
         integrator(stepper, 10, 100) << std::endl;
